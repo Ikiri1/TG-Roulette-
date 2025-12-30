@@ -1,0 +1,1024 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: 
+        radial-gradient(ellipse at bottom, #334155 0%, #1e293b 100%),
+        linear-gradient(135deg, #312e81 0%, #4338ca 50%, #334155 100%);
+    min-height: 100vh;
+    min-height: 100dvh; /* Dynamic viewport height for mobile */
+    padding: 0;
+    margin: 0;
+    color: #e2e8f0;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+}
+
+/* Starry night sky effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+        radial-gradient(2px 2px at 60% 70%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 80% 10%, #fff, transparent),
+        radial-gradient(2px 2px at 90% 40%, #fff, transparent),
+        radial-gradient(1px 1px at 33% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 55% 80%, #fff, transparent),
+        radial-gradient(2px 2px at 15% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 75% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 25% 15%, #fff, transparent),
+        radial-gradient(2px 2px at 40% 50%, #fff, transparent),
+        radial-gradient(1px 1px at 70% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 10% 40%, #fff, transparent),
+        radial-gradient(2px 2px at 85% 80%, #fff, transparent),
+        radial-gradient(1px 1px at 45% 25%, #fff, transparent),
+        radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+        radial-gradient(2px 2px at 65% 10%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 90%, #fff, transparent),
+        radial-gradient(1px 1px at 20% 60%, #fff, transparent),
+        radial-gradient(2px 2px at 95% 30%, #fff, transparent);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+    animation: starMove 20s linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes starMove {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+.container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    background: 
+        radial-gradient(ellipse at top, rgba(51, 65, 85, 0.9) 0%, rgba(30, 41, 59, 0.95) 100%),
+        linear-gradient(135deg, rgba(49, 46, 129, 0.85) 0%, rgba(67, 56, 202, 0.8) 50%, rgba(51, 65, 85, 0.85) 100%);
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 20px;
+    flex-shrink: 0;
+    min-height: 20px;
+}
+
+.balance-funds-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.balance-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: rgba(51, 65, 85, 0.6);
+    padding: 8px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    flex: 1;
+    min-width: 0;
+}
+
+.balance-label {
+    font-size: 12px;
+    color: #e2e8f0;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+.balance-amount {
+    font-size: 15px;
+    font-weight: bold;
+    color: #fbbf24;
+    white-space: nowrap;
+}
+
+.add-funds-button {
+    padding: 10px 12px;
+    background: rgba(139, 92, 246, 0.3);
+    border: 2px solid rgba(139, 92, 246, 0.5);
+    border-radius: 20px;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.add-funds-button:hover {
+    background: rgba(139, 92, 246, 0.5);
+    border-color: #8b5cf6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+}
+
+.withdraw-button {
+    padding: 10px 12px;
+    background: rgba(239, 68, 68, 0.3);
+    border: 2px solid rgba(239, 68, 68, 0.5);
+    border-radius: 20px;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.withdraw-button:hover {
+    background: rgba(239, 68, 68, 0.5);
+    border-color: #ef4444;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+
+.game-area {
+    padding: 15px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.roulette-container {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 15px auto;
+    max-width: 90vw;
+}
+
+.roulette-arrow {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 28px solid #1e1b4b;
+    z-index: 10;
+    filter: 
+        drop-shadow(0 4px 8px rgba(139, 92, 246, 0.6))
+        drop-shadow(0 2px 4px rgba(99, 102, 241, 0.4))
+        drop-shadow(0 0 12px rgba(168, 85, 247, 0.5));
+}
+
+.roulette-arrow::after {
+    content: '';
+    position: absolute;
+    top: -28px;
+    left: -12px;
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 20px solid #a855f7;
+    filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.8));
+}
+
+.roulette-wheel {
+    width: 220px;
+    height: 220px;
+    position: relative;
+    border-radius: 50%;
+    /* Cosmic rim with purple/blue nebula colors */
+    box-shadow: 
+        0 0 0 2px rgba(139, 92, 246, 0.3),
+        0 0 0 4px #6366f1,
+        0 0 0 6px #1e1b4b,
+        0 0 0 8px #8b5cf6,
+        0 0 0 10px #1e1b4b,
+        0 0 20px rgba(139, 92, 246, 0.4),
+        0 12px 35px rgba(99, 102, 241, 0.5),
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        inset 0 0 25px rgba(139, 92, 246, 0.2),
+        inset 0 2px 8px rgba(168, 85, 247, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: none; /* No transition by default */
+    /* Cosmic nebula lighting effects */
+    background: 
+        radial-gradient(circle at 35% 35%, rgba(168, 85, 247, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 65% 65%, rgba(99, 102, 241, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 60%);
+    /* American Roulette: 38 slots - Exact casino order starting from 0
+       Order: 0(G), 28(B), 9(R), 26(B), 30(R), 11(B), 7(R), 20(B), 32(R), 17(B), 
+              5(R), 22(B), 34(R), 15(B), 3(R), 24(B), 36(R), 13(B), 1(R), 00(G),
+              27(R), 10(B), 25(R), 29(B), 12(R), 8(B), 19(R), 31(B), 18(R), 6(B),
+              21(R), 33(B), 16(R), 4(B), 23(R), 35(B), 14(R), 2(B) */
+    background: 
+        /* Cosmic slot dividers with subtle glow */
+        repeating-conic-gradient(
+            from 0deg,
+            rgba(99, 102, 241, 0.4) 0deg 0.25deg,
+            transparent 0.25deg 9.22deg,
+            rgba(168, 85, 247, 0.2) 9.22deg 9.47deg,
+            transparent 9.47deg 9.5deg
+        ),
+        /* Main color gradient with richer colors */
+        conic-gradient(
+            from 0deg,
+            #16a34a 0deg 4.73deg,
+            #22c55e 4.73deg 9.47deg,           /* 0 - Green */
+            #111827 9.47deg 14.21deg,
+            #1f2937 14.21deg 18.95deg,       /* 28 - Black */
+            #dc2626 18.95deg 23.68deg,
+            #ef4444 23.68deg 28.42deg,      /* 9 - Red */
+            #111827 28.42deg 33.16deg,
+            #1f2937 33.16deg 37.89deg,      /* 26 - Black */
+            #dc2626 37.89deg 42.63deg,
+            #ef4444 42.63deg 47.37deg,      /* 30 - Red */
+            #111827 47.37deg 52.11deg,
+            #1f2937 52.11deg 56.84deg,      /* 11 - Black */
+            #dc2626 56.84deg 61.58deg,
+            #ef4444 61.58deg 66.32deg,      /* 7 - Red */
+            #111827 66.32deg 71.05deg,
+            #1f2937 71.05deg 75.79deg,      /* 20 - Black */
+            #dc2626 75.79deg 80.53deg,
+            #ef4444 80.53deg 85.26deg,      /* 32 - Red */
+            #111827 85.26deg 90deg,
+            #1f2937 90deg 94.74deg,      /* 17 - Black */
+            #dc2626 94.74deg 99.47deg,
+            #ef4444 99.47deg 104.21deg,     /* 5 - Red */
+            #111827 104.21deg 108.95deg,
+            #1f2937 108.95deg 113.68deg,    /* 22 - Black */
+            #dc2626 113.68deg 118.42deg,
+            #ef4444 118.42deg 123.16deg,    /* 34 - Red */
+            #111827 123.16deg 127.89deg,
+            #1f2937 127.89deg 132.63deg,    /* 15 - Black */
+            #dc2626 132.63deg 137.37deg,
+            #ef4444 137.37deg 142.11deg,    /* 3 - Red */
+            #111827 142.11deg 146.84deg,
+            #1f2937 146.84deg 151.58deg,    /* 24 - Black */
+            #dc2626 151.58deg 156.32deg,
+            #ef4444 156.32deg 161.05deg,    /* 36 - Red */
+            #111827 161.05deg 165.79deg,
+            #1f2937 165.79deg 170.53deg,    /* 13 - Black */
+            #dc2626 170.53deg 175.26deg,
+            #ef4444 175.26deg 180deg,       /* 1 - Red */
+            #16a34a 180deg 184.74deg,
+            #22c55e 184.74deg 189.47deg,       /* 00 - Green */
+            #dc2626 189.47deg 194.21deg,
+            #ef4444 194.21deg 198.95deg,    /* 27 - Red */
+            #111827 198.95deg 203.68deg,
+            #1f2937 203.68deg 208.42deg,    /* 10 - Black */
+            #dc2626 208.42deg 213.16deg,
+            #ef4444 213.16deg 217.89deg,    /* 25 - Red */
+            #111827 217.89deg 222.63deg,
+            #1f2937 222.63deg 227.37deg,    /* 29 - Black */
+            #dc2626 227.37deg 232.11deg,
+            #ef4444 232.11deg 236.84deg,    /* 12 - Red */
+            #111827 236.84deg 241.58deg,
+            #1f2937 241.58deg 246.32deg,    /* 8 - Black */
+            #dc2626 246.32deg 251.05deg,
+            #ef4444 251.05deg 255.79deg,    /* 19 - Red */
+            #111827 255.79deg 260.53deg,
+            #1f2937 260.53deg 265.26deg,    /* 31 - Black */
+            #dc2626 265.26deg 270deg,
+            #ef4444 270deg 274.74deg,    /* 18 - Red */
+            #111827 274.74deg 279.47deg,
+            #1f2937 279.47deg 284.21deg,     /* 6 - Black */
+            #dc2626 284.21deg 288.95deg,
+            #ef4444 288.95deg 293.68deg,     /* 21 - Red */
+            #111827 293.68deg 298.42deg,
+            #1f2937 298.42deg 303.16deg,     /* 33 - Black */
+            #dc2626 303.16deg 307.89deg,
+            #ef4444 307.89deg 312.63deg,     /* 16 - Red */
+            #111827 312.63deg 317.37deg,
+            #1f2937 317.37deg 322.11deg,     /* 4 - Black */
+            #dc2626 322.11deg 326.84deg,
+            #ef4444 326.84deg 331.58deg,     /* 23 - Red */
+            #111827 331.58deg 336.32deg,
+            #1f2937 336.32deg 341.05deg,     /* 35 - Black */
+            #dc2626 341.05deg 345.79deg,
+            #ef4444 345.79deg 350.53deg,     /* 14 - Red */
+            #111827 350.53deg 355.26deg,
+            #1f2937 355.26deg 360deg         /* 2 - Black */
+        );
+}
+
+.roulette-wheel.spinning {
+    transition: transform 8s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+}
+
+.wheel-center {
+    width: 65px;
+    height: 65px;
+    background: 
+        radial-gradient(circle at 35% 35%, rgba(168, 85, 247, 0.3) 0%, rgba(139, 92, 246, 0.2) 40%, rgba(99, 102, 241, 0.15) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        inset 0 3px 10px rgba(139, 92, 246, 0.4),
+        inset 0 -2px 6px rgba(168, 85, 247, 0.3),
+        0 0 0 2px #8b5cf6,
+        0 0 0 4px #1e1b4b,
+        0 0 15px rgba(139, 92, 246, 0.5),
+        0 4px 12px rgba(99, 102, 241, 0.4),
+        0 2px 6px rgba(0, 0, 0, 0.3);
+    border: 2.5px solid #a855f7;
+    position: relative;
+}
+
+.wheel-center::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: 
+        radial-gradient(circle at 40% 40%, rgba(168, 85, 247, 0.6) 0%, transparent 65%),
+        radial-gradient(circle at 60% 60%, rgba(99, 102, 241, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+    animation: cosmicPulse 3s ease-in-out infinite;
+}
+
+@keyframes cosmicPulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+}
+
+.wheel-spinner {
+    width: 22px;
+    height: 22px;
+    background: 
+        radial-gradient(circle at 35% 35%, #c084fc 0%, #a855f7 50%, #7c3aed 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 12px rgba(168, 85, 247, 0.8),
+        0 3px 8px rgba(139, 92, 246, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 4px rgba(99, 102, 241, 0.4);
+    border: 1.5px solid rgba(196, 181, 253, 0.6);
+    position: relative;
+    z-index: 2;
+    animation: starTwinkle 2s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        box-shadow: 
+            0 0 12px rgba(168, 85, 247, 0.8),
+            0 3px 8px rgba(139, 92, 246, 0.5),
+            inset 0 2px 4px rgba(255, 255, 255, 0.5),
+            inset 0 -2px 4px rgba(99, 102, 241, 0.4);
+    }
+    50% {
+        box-shadow: 
+            0 0 18px rgba(168, 85, 247, 1),
+            0 3px 8px rgba(139, 92, 246, 0.7),
+            inset 0 2px 4px rgba(255, 255, 255, 0.6),
+            inset 0 -2px 4px rgba(99, 102, 241, 0.5);
+    }
+}
+
+
+.betting-section {
+    margin-top: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.bet-amount-section {
+    margin-bottom: 12px;
+}
+
+.bet-amount-section label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.input-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    background: rgba(51, 65, 85, 0.5);
+    color: #e2e8f0;
+    backdrop-filter: blur(10px);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.input-group input::placeholder {
+    color: rgba(226, 232, 240, 0.5);
+}
+
+.quick-bet {
+    padding: 8px 12px;
+    background: rgba(51, 65, 85, 0.5);
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #e2e8f0;
+    backdrop-filter: blur(10px);
+}
+
+.quick-bet:hover {
+    background: rgba(139, 92, 246, 0.3);
+    color: #fff;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.4);
+}
+
+.color-selection {
+    margin-bottom: 12px;
+}
+
+.color-selection h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+.color-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+.color-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    border-radius: 10px;
+    background: rgba(51, 65, 85, 0.5);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #e2e8f0;
+}
+
+.color-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+    border-color: rgba(139, 92, 246, 0.6);
+}
+
+.color-btn.selected {
+    border-width: 3px;
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+}
+
+.color-btn.green.selected {
+    border-color: #22c55e;
+    background: rgba(34, 197, 94, 0.15);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+}
+
+.color-btn.red.selected {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+.color-btn.black.selected {
+    border-color: #1f2937;
+    background: rgba(31, 41, 55, 0.6);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4), inset 0 0 10px rgba(31, 41, 55, 0.3);
+}
+
+.color-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.green-circle {
+    background: #22c55e;
+}
+
+.red-circle {
+    background: #ef4444;
+}
+
+.black-circle {
+    background: #0f172a;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5), inset 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+.spin-button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.spin-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.spin-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.result-section {
+    margin-top: 8px;
+    padding: 8px;
+    background: rgba(51, 65, 85, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.result-message {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    line-height: 1.3;
+}
+
+.result-message.win {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+}
+
+.result-message.lose {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+}
+
+.winning-color-display {
+    margin: 5px 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: #e2e8f0;
+    line-height: 1.4;
+}
+
+.winning-color-display .color-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    margin: 0 3px;
+    font-size: 11px;
+}
+
+.winning-color-display .color-badge.green {
+    background: #22c55e;
+}
+
+.winning-color-display .color-badge.red {
+    background: #ef4444;
+}
+
+.winning-color-display .color-badge.black {
+    background: #1f2937;
+}
+
+
+.history-section {
+    padding: 12px 20px;
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(10px);
+    border-top: 2px solid rgba(139, 92, 246, 0.3);
+    flex-shrink: 0;
+}
+
+.history-section h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+.history-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.history-item {
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+}
+
+.history-item.green {
+    background: #22c55e;
+}
+
+.history-item.red {
+    background: #ef4444;
+}
+
+.history-item.black {
+    background: #1f2937;
+}
+
+/* Mobile optimizations for Telegram Mini App */
+@media (max-width: 480px) {
+    .header {
+        padding: 10px 15px;
+        min-height: 15px;
+    }
+    
+    .balance-funds-row {
+        gap: 8px;
+        margin-top: 10px;
+    }
+    
+    .balance-container {
+        padding: 6px 12px;
+    }
+    
+    .balance-label {
+        font-size: 11px;
+    }
+    
+    .balance-amount {
+        font-size: 14px;
+    }
+    
+    .add-funds-button,
+    .withdraw-button {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+    
+    .game-area {
+        padding: 12px 15px;
+    }
+    
+    .roulette-container {
+        width: 200px;
+        height: 200px;
+        margin: 10px auto;
+    }
+    
+    .roulette-wheel {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .roulette-arrow {
+        top: -10px;
+        border-left-width: 12px;
+        border-right-width: 12px;
+        border-top-width: 20px;
+    }
+    
+    .wheel-center {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .wheel-spinner {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .color-buttons {
+        gap: 6px;
+    }
+    
+    .color-btn {
+        padding: 8px 6px;
+        font-size: 11px;
+    }
+    
+    .color-circle {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* Touch-friendly button sizes */
+button, .color-btn, .quick-bet {
+    min-height: 44px; /* iOS recommended touch target */
+    -webkit-tap-highlight-color: transparent;
+}
+
+input {
+    min-height: 44px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Deposit Modal Styles */
+.deposit-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.deposit-modal-content {
+    background: rgba(51, 65, 85, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.deposit-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.deposit-modal-header h2 {
+    margin: 0;
+    color: #e2e8f0;
+    font-size: 20px;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: #e2e8f0;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.close-modal:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+}
+
+.deposit-modal-body {
+    padding: 20px;
+}
+
+.deposit-amount-section {
+    margin-bottom: 20px;
+}
+
+.deposit-amount-section label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.deposit-amount-section input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.6);
+    color: #e2e8f0;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.deposit-amount-section input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+.ltc-info {
+    font-size: 12px;
+    color: rgba(226, 232, 240, 0.7);
+    margin-top: 5px;
+}
+
+.generate-payment-button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+}
+
+.generate-payment-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+}
+
+.generate-payment-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.payment-info {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.payment-address-section {
+    margin-bottom: 20px;
+}
+
+.payment-address-section label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.address-container {
+    display: flex;
+    gap: 8px;
+}
+
+.address-container input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.6);
+    color: #e2e8f0;
+    font-size: 12px;
+    font-family: monospace;
+}
+
+.copy-button {
+    padding: 10px 16px;
+    background: rgba(139, 92, 246, 0.3);
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    border-radius: 8px;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.copy-button:hover {
+    background: rgba(139, 92, 246, 0.5);
+    border-color: #8b5cf6;
+}
+
+.qr-code-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+}
+
+.qr-code-container canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.payment-status {
+    text-align: center;
+    padding: 15px;
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.status-waiting {
+    color: #fbbf24;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.status-confirmed {
+    color: #4ade80;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.payment-amount-display {
+    color: #e2e8f0;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.payment-amount-display span {
+    font-weight: 600;
+    color: #fbbf24;
+}
+

@@ -1,0 +1,13 @@
+{
+  "name": "telegram-roulette-app",
+  "version": "1.0.0",
+  "description": "Telegram Mini App - Roulette Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["telegram", "mini-app", "roulette"],
+  "author": "",
+  "license": "ISC"
+}
+

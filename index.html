@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>Roulette Game</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-area">
+            <div class="roulette-container">
+                <div class="roulette-arrow"></div>
+                <div class="roulette-wheel" id="rouletteWheel">
+                    <div class="wheel-center">
+                        <div class="wheel-spinner" id="wheelSpinner"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="betting-section">
+                <div class="bet-amount-section">
+                    <label for="betAmount">Bet Amount:</label>
+                    <div class="input-group">
+                        <input type="number" id="betAmount" min="1" value="10" placeholder="Enter bet amount">
+                        <button class="quick-bet" data-amount="10">10</button>
+                        <button class="quick-bet" data-amount="50">50</button>
+                        <button class="quick-bet" data-amount="100">100</button>
+                    </div>
+                </div>
+
+                <div class="color-selection">
+                    <h3>Choose Your Color:</h3>
+                    <div class="color-buttons">
+                        <button class="color-btn green" data-color="green">
+                            <span class="color-circle green-circle"></span>
+                            <span>Green</span>
+                        </button>
+                        <button class="color-btn red" data-color="red">
+                            <span class="color-circle red-circle"></span>
+                            <span>Red</span>
+                        </button>
+                        <button class="color-btn black" data-color="black">
+                            <span class="color-circle black-circle"></span>
+                            <span>Black</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="spin-button" id="spinButton" disabled>Place Bet & Spin</button>
+                
+                <div class="balance-funds-row">
+                    <button class="add-funds-button" id="addFundsButton">Add Funds</button>
+                    <button class="withdraw-button" id="withdrawButton">Withdraw</button>
+                    <div class="balance-container">
+                        <span class="balance-label">Balance:</span>
+                        <span class="balance-amount" id="balance">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-message" id="resultMessage"></div>
+                <div class="winning-color-display" id="winningColorDisplay"></div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h3>Recent Results</h3>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div class="deposit-modal" id="depositModal" style="display: none;">
+        <div class="deposit-modal-content">
+            <div class="deposit-modal-header">
+                <h2>Deposit</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="deposit-modal-body">
+                <button class="generate-payment-button" id="generatePaymentButton">Generate LTC wallet</button>
+                
+                <div class="payment-info" id="paymentInfo" style="display: none;">
+                    <div class="payment-address-section">
+                        <label>Send LTC to this address:</label>
+                        <div class="address-container">
+                            <input type="text" id="ltcAddress" readonly />
+                            <button class="copy-button" id="copyAddress">Copy</button>
+                        </div>
+                    </div>
+                    <div class="qr-code-container" id="qrCodeContainer"></div>
+                    <div class="payment-status" id="paymentStatus">
+                        <div class="status-waiting">Waiting for payment...</div>
+                        <div class="payment-amount-display">Amount: <span id="paymentAmountDisplay">0</span> LTC</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
